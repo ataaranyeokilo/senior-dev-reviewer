@@ -10,11 +10,11 @@ import { ReviewResults } from "./ReviewResults";
 const MAX_DIFF_CHARS = 20_000;
 
 const reviewTypes: ReadonlyArray<{ label: string; value: ReviewType }> = [
-  { label: "General Review", value: "general" },
-  { label: "Bug Risk Review", value: "bug_risk" },
-  { label: "Security Review", value: "security" },
-  { label: "Readability Review", value: "readability" },
-  { label: "Test Coverage Review", value: "test_coverage" },
+  { label: "General", value: "general" },
+  { label: "Bug Risk", value: "bug_risk" },
+  { label: "Security", value: "security" },
+  { label: "Readability", value: "readability" },
+  { label: "Test Coverage", value: "test_coverage" },
 ] as const;
 
 export function ReviewForm() {
@@ -60,21 +60,27 @@ export function ReviewForm() {
   }
 
   return (
-    <section>
-      <h2>Review Form</h2>
-      <form onSubmit={handleSubmit}>
-        <div>
-          <label htmlFor="diff">Git diff</label>
+    <section className="review-workspace" aria-label="Code review workspace">
+      <form className="review-panel input-panel" onSubmit={handleSubmit}>
+        <div className="panel-header">
+          <div>
+            <span className="step-label">01 · INPUT</span>
+            <h2>Paste your Git diff</h2>
+          </div>
+          <span className="file-badge">DIFF</span>
+        </div>
+        <div className="panel-body">
+          <label className="sr-only" htmlFor="diff">Git diff</label>
           <textarea
             id="diff"
             name="diff"
             rows={12}
             value={diff}
             onChange={(event) => setDiff(event.target.value)}
-            placeholder={`diff --git a/app.py b/app.py\n+print("Hello from the new change")`}
+            placeholder={`diff --git a/src/auth.ts b/src/auth.ts\nindex 2d6ac91..b41cf82 100644\n--- a/src/auth.ts\n+++ b/src/auth.ts\n@@ -18,6 +18,9 @@\n+  const token = await createToken(user);\n+  return { token, user };`}
             disabled={isLoading}
           />
-          <p>
+          <p className={`character-count ${isOverDefaultLimit ? "over-limit" : ""}`}>
             {diff.length.toLocaleString()} / {MAX_DIFF_CHARS.toLocaleString()}{" "}
             characters
           </p>
@@ -83,10 +89,8 @@ export function ReviewForm() {
               That diff is too large. Please paste a smaller change set.
             </p>
           ) : null}
-        </div>
-
-        <div>
-          <label htmlFor="review-type">Review type</label>
+          <div className="review-controls">
+          <label htmlFor="review-type">Review focus</label>
           <select
             id="review-type"
             name="review-type"
@@ -100,15 +104,31 @@ export function ReviewForm() {
               </option>
             ))}
           </select>
-        </div>
+          <button type="submit" disabled={isLoading || isOverDefaultLimit}>
+            {isLoading ? <><span className="spinner" />Analyzing diff...</> : <>Run AI review <span aria-hidden="true">→</span></>}
+          </button>
+          </div>
 
-        {error ? <p role="alert">{error}</p> : null}
-        <button type="submit" disabled={isLoading}>
-          {isLoading ? "Submitting review..." : "Submit Review"}
-        </button>
+          {error ? <p className="form-error" role="alert">{error}</p> : null}
+        </div>
       </form>
 
-      {reviewResponse ? <ReviewResults review={reviewResponse} /> : null}
+      {reviewResponse ? <ReviewResults review={reviewResponse} /> : (
+        <section className="review-panel empty-panel">
+          <div className="panel-header">
+            <div>
+              <span className="step-label">02 · ANALYSIS</span>
+              <h2>Review results</h2>
+            </div>
+          </div>
+          <div className="empty-state">
+            <div className="scan-icon" aria-hidden="true"><span>⌁</span></div>
+            <h3>Ready when you are</h3>
+            <p>Your review summary and prioritized findings will appear here.</p>
+            <div className="empty-tags"><span>Bug risks</span><span>Security</span><span>Tests</span></div>
+          </div>
+        </section>
+      )}
     </section>
   );
 }

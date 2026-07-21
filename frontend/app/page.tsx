@@ -1,16 +1,30 @@
-import { BackendHealth } from "../components/BackendHealth";
 import { ReviewForm } from "../components/ReviewForm";
 
 export default function HomePage() {
   return (
-    <main>
-      <h1>AI PR Reviewer</h1>
-      <p>
-        Submit a pull request diff and receive AI-assisted review feedback for
-        bugs, regressions, security concerns, and missing tests.
-      </p>
-      <BackendHealth />
+    <main className="app-shell">
+      <nav className="topbar" aria-label="Main navigation">
+        <a className="brand" href="#top" aria-label="ReviewPilot home">
+          <span className="brand-mark" aria-hidden="true">R</span>
+          <span>ReviewPilot</span>
+        </a>
+      </nav>
+
+      <header className="hero" id="top">
+        <div className="eyebrow"><span>✦</span> AI-powered code review</div>
+        <h1>Ship better code before review starts</h1>
+        <p>
+          Paste a Git diff and get focused, actionable feedback on bugs,
+          security, readability, and test coverage in seconds.
+        </p>
+      </header>
+
       <ReviewForm />
+
+      <footer>
+        <span>ReviewPilot</span>
+        <p>Built with Next.js, FastAPI &amp; OpenAI</p>
+      </footer>
     </main>
   );
 }

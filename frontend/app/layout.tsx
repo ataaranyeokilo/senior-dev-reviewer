@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "AI PR Reviewer",
-  description: "Review pull requests with AI-assisted feedback.",
+  title: "ReviewPilot — AI PR Reviewer",
+  description: "Turn pull request diffs into focused, actionable code review feedback.",
 };
 
 export default function RootLayout({
