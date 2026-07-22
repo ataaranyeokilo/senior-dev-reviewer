@@ -27,7 +27,7 @@ def _get_int_env(name: str, default: int) -> int:
 
 @dataclass(frozen=True)
 class Settings:
-    app_name: str = os.getenv("APP_NAME", "AI PR Reviewer")
+    app_name: str = os.getenv("APP_NAME", "Review Pilot")
     environment: str = os.getenv("ENVIRONMENT", "development")
     ai_provider_api_key: str | None = os.getenv("AI_PROVIDER_API_KEY")
     openai_api_key: str | None = os.getenv("OPENAI_API_KEY")

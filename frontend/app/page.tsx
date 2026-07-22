@@ -4,9 +4,9 @@ export default function HomePage() {
   return (
     <main className="app-shell">
       <nav className="topbar" aria-label="Main navigation">
-        <a className="brand" href="#top" aria-label="ReviewPilot home">
+        <a className="brand" href="#top" aria-label="Review Pilot home">
           <span className="brand-mark" aria-hidden="true">R</span>
-          <span>ReviewPilot</span>
+          <span>Review Pilot</span>
         </a>
       </nav>
 
@@ -22,7 +22,7 @@ export default function HomePage() {
       <ReviewForm />
 
       <footer>
-        <span>ReviewPilot</span>
+        <span>Review Pilot</span>
         <p>Built with Next.js, FastAPI &amp; OpenAI</p>
       </footer>
     </main>

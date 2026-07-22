@@ -1,6 +1,6 @@
-# AI PR Reviewer
+# Review Pilot
 
-AI PR Reviewer is an MVP web app that reviews pasted Git diffs and returns
+Review Pilot is an MVP web app that reviews pasted Git diffs and returns
 structured pull request feedback. It is built to demonstrate a real
 frontend-to-backend review flow with mock mode for local demos and optional
 OpenAI mode for AI-generated feedback.
@@ -59,8 +59,8 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:3000` with both services running. The page shows backend
-health status, the review form, and structured review results after submission.
+Open `http://localhost:3000` with both services running. The page shows the
+review form and structured review results after submission.
 
 ## Review Modes
 

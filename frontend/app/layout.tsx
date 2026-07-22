@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "ReviewPilot — AI PR Reviewer",
+  title: "Review Pilot",
   description: "Turn pull request diffs into focused, actionable code review feedback.",
 };
 
