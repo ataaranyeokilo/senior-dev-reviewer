@@ -25,19 +25,14 @@ npm run dev
 
 Open `http://localhost:3000`.
 
-## 3. Show The Health Check
-
-Point out the backend connection status. This proves the frontend and backend
-are talking before submitting a review.
-
-## 4. Submit A Review
+## 3. Submit A Review
 
 Paste the sample diff from `docs/example-diff.md` into the form.
 
-Select a review type, for example `Bug Risk Review` or `Security Review`, then
-submit the review.
+Select a review focus, for example `Bug Risk` or `Security`, then submit the
+review.
 
-## 5. Explain The Result
+## 4. Explain The Result
 
 Show the structured response:
 
@@ -52,7 +47,7 @@ Show the structured response:
 Explain that mock mode returns deterministic demo data, while OpenAI mode uses
 the same `POST /reviews` endpoint and the same response shape.
 
-## 6. Close With MVP Status
+## 5. Close With MVP Status
 
 This MVP reviews pasted Git diffs only. It does not connect to GitHub, store
 history, or analyze full repository context yet.

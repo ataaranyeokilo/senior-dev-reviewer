@@ -6,31 +6,39 @@ type ReviewResultsProps = {
 
 export function ReviewResults({ review }: ReviewResultsProps) {
   return (
-    <section aria-labelledby="review-results-heading">
-      <h2 id="review-results-heading">Review Results</h2>
-
-      <section aria-labelledby="review-summary-heading">
-        <h3 id="review-summary-heading">Summary</h3>
+    <section className="review-panel results-panel" aria-labelledby="review-results-heading">
+      <div className="panel-header">
+        <div>
+          <span className="step-label">02 · ANALYSIS COMPLETE</span>
+          <h2 id="review-results-heading">Review results</h2>
+        </div>
+        <span className="complete-badge">✓ Complete</span>
+      </div>
+      <div className="results-body">
+      <section className="summary-card" aria-labelledby="review-summary-heading">
+        <span className="summary-icon" aria-hidden="true">✦</span>
+        <div><h3 id="review-summary-heading">Summary</h3>
         <p>{review.summary}</p>
+        </div>
       </section>
 
       <section aria-labelledby="review-issues-heading">
-        <h3 id="review-issues-heading">Issues</h3>
+        <div className="issues-heading"><h3 id="review-issues-heading">Findings</h3><span>{review.issues.length} identified</span></div>
         {review.issues.length === 0 ? (
           <p>No major issues found.</p>
         ) : (
-          <div>
+          <div className="issue-list">
             {review.issues.map((issue, index) => (
-              <article key={`${issue.title}-${index}`}>
+              <article className={`issue-card issue-${issue.severity.toLowerCase()}`} key={`${issue.title}-${index}`}>
                 <header>
+                  <span className={`severity severity-${issue.severity.toLowerCase()}`}>{issue.severity}</span>
                   <h4>{issue.title}</h4>
-                  <strong>Severity: {issue.severity}</strong>
                 </header>
 
                 <dl>
                   <div>
                     <dt>Category</dt>
-                    <dd>{issue.category}</dd>
+                    <dd><span className="category-tag">{issue.category}</span></dd>
                   </div>
                   <div>
                     <dt>Area</dt>
@@ -50,6 +58,7 @@ export function ReviewResults({ review }: ReviewResultsProps) {
           </div>
         )}
       </section>
+      </div>
     </section>
   );
 }
