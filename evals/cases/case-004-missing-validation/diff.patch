@@ -1,0 +1,22 @@
+diff --git a/app/orders/service.py b/app/orders/service.py
+index 1000001..1000002 100644
+--- a/app/orders/service.py
++++ b/app/orders/service.py
+@@ -8,14 +8,16 @@ class OrderService:
+     def __init__(self, repo: OrderRepository):
+         self._repo = repo
+ 
+     def add_line_item(self, order_id: str, sku: str, quantity: int) -> None:
+-        if not sku.strip():
+-            raise ValueError("sku required")
++        if not sku or not sku.strip():
++            raise ValueError("sku required")
+         order = self._repo.get(order_id)
+         if order is None:
+             raise ValueError("order not found")
+         order.lines.append({"sku": sku.strip(), "quantity": quantity})
+         self._repo.save(order)
+ 
+     def total_units(self, order_id: str) -> int:
+         order = self._repo.get(order_id)
+         return sum(line["quantity"] for line in order.lines)

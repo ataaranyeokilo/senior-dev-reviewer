@@ -1,0 +1,14 @@
+id: case-003-sql-injection
+title: "Unparameterized SQL in handler"
+review_type: security
+language: python
+tags: [security, validation]
+diff_file: diff.patch
+accept_empty: false
+expected_issues:
+  - id: e1
+    title_hint: "SQL injection"
+    severity: High
+    category: Security
+    must_mention: ["SQL", "parameter"]
+    notes: "User input concatenated into query"

@@ -20,24 +20,25 @@ class OpenAIReviewService:
 
         try:
             client = self._create_client()
-            response = client.chat.completions.create(
+            response = client.responses.parse(
                 model=self.settings.openai_model,
-                response_format={"type": "json_object"},
-                messages=[
-                    {
-                        "role": "system",
-                        "content": (
-                            "You return only valid JSON that matches the requested schema."
-                        ),
-                    },
-                    {"role": "user", "content": prompt},
-                ],
+                instructions=(
+                    "You are a careful senior software engineer. "
+                    "Return structured review output that matches the requested schema."
+                ),
+                input=prompt,
+                text_format=ReviewResponse,
             )
-            raw_content = response.choices[0].message.content
+            parsed = response.output_parsed
+        except ImportError:
+            return provider_error_response()
         except Exception:
             return provider_error_response()
 
-        return parse_review_response(raw_content)
+        if parsed is None:
+            return parse_review_response(None)
+
+        return parsed
 
     def _create_client(self):
         openai_client_class = self._load_openai_client()

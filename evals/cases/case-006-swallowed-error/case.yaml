@@ -1,0 +1,14 @@
+id: case-006-swallowed-error
+title: "Bare except hides failures"
+review_type: general
+language: python
+tags: [error_handling]
+diff_file: diff.patch
+accept_empty: false
+expected_issues:
+  - id: e1
+    title_hint: "Swallowed exception"
+    severity: Medium
+    category: Error handling
+    must_mention: ["except", "error"]
+    notes: "Bare except returns empty list without logging"

@@ -1,0 +1,15 @@
+diff --git a/app/utils/formatting.py b/app/utils/formatting.py
+index 1111111..2222222 100644
+--- a/app/utils/formatting.py
++++ b/app/utils/formatting.py
+@@ -1,8 +1,8 @@
+-def fmt_name(first: str, last: str) -> str:
++def format_display_name(first: str, last: str) -> str:
+     first_clean = first.strip()
+     last_clean = last.strip()
+     return f"{first_clean} {last_clean}".strip()
+ 
+ 
+ def build_label(user: dict) -> str:
+-    return fmt_name(user.get("first", ""), user.get("last", ""))
++    return format_display_name(user.get("first", ""), user.get("last", ""))

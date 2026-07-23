@@ -1,0 +1,20 @@
+id: case-010-maintainability
+title: "Duplicated discount logic"
+review_type: readability
+language: python
+tags: [maintainability, readability]
+diff_file: diff.patch
+accept_empty: false
+expected_issues:
+  - id: e1
+    title_hint: "Duplicated logic"
+    severity: Medium
+    category: Maintainability
+    must_mention: ["duplicate", "discount"]
+    notes: "Same percent discount calculation copied twice"
+  - id: e2
+    title_hint: "Magic numbers"
+    severity: Low
+    category: Maintainability
+    must_mention: ["5", "percent"]
+    notes: "Literal 5 used for member discount in multiple places"

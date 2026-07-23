@@ -1,0 +1,22 @@
+diff --git a/app/ingest/loader.py b/app/ingest/loader.py
+index 3000001..3000002 100644
+--- a/app/ingest/loader.py
++++ b/app/ingest/loader.py
+@@ -4,16 +4,18 @@ import json
+ def load_records(path: str) -> list[dict]:
+     with open(path, encoding="utf-8") as handle:
+         payload = json.load(handle)
+     return payload.get("records", [])
+ 
+ 
+ def load_records_safe(path: str) -> list[dict]:
+     try:
+         return load_records(path)
+-    except FileNotFoundError:
+-        return []
++    except Exception:
++        return []
+ 
+ 
+ def count_records(path: str) -> int:
+     return len(load_records_safe(path))

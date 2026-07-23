@@ -1,0 +1,6 @@
+model,call_count,schema_valid_rate,avg_latency_ms,avg_cost_usd,total_cost_usd,avg_precision,avg_recall,total_false_positives,avg_overall_quality
+gpt-4.1,10,1.0000,4309.2,0.003368,0.033678,,,,
+gpt-4.1-mini,10,1.0000,3611.1,0.000509,0.005092,,,,
+gpt-4.1-nano,10,1.0000,3279.6,0.000154,0.001536,,,,
+gpt-4o,10,1.0000,4335.3,0.002904,0.029038,,,,
+gpt-4o-mini,10,1.0000,3730.2,0.000199,0.001995,,,,
