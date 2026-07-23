@@ -73,7 +73,8 @@ Eval tests do not call the network.
 | Commit | Do not commit |
 | --- | --- |
 | `evals/cases/`, `evals/config/`, `evals/runner/`, `evals/tests/` | `evals/runs/**` (raw API JSON) |
-| `evals/scoring/RUBRIC.md`, `scores.template.yaml` | `evals/scoring/scores.yaml` (optional local) |
-| `evals/results/comparison_*.{csv,md}` after a reviewed run | API keys, `.env` |
+| `evals/scoring/RUBRIC.md`, `scores.template.yaml` | `evals/scoring/scores.yaml` (optional local working copy) |
+| `evals/scoring/scores.modern-baseline-001.yaml` (committed export for run `modern-baseline-001`) | API keys, `.env` |
+| `evals/results/comparison_*.{csv,md}` after a reviewed run | |
 
 Update model pricing in `evals/config/models.yaml` before live runs.

@@ -11,7 +11,12 @@ out/
 !.env.example
 *.tsbuildinfo
 
+eval-dashboard/node_modules/
+eval-dashboard/dist/
+
 # Model evaluation raw runs (see evals/README.md)
 evals/runs/**
 !evals/runs/.gitkeep
 evals/scoring/scores.yaml
+evals/**/__pycache__/
+evals/.pytest_cache/

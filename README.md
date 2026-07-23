@@ -148,6 +148,11 @@ Benchmark OpenAI models on fixed Git-diff cases with budget controls. See
 [`evals/README.md`](evals/README.md) for dry-run, live run, manual scoring, and
 aggregate commands.
 
+## Model evaluation dashboard
+
+A separate read-only report for the `modern-baseline-001` benchmark lives in
+[`eval-dashboard/README.md`](eval-dashboard/README.md) (Vite app on port 5173).
+
 ## Known Limitations
 
 - Reviews only pasted Git diffs.
