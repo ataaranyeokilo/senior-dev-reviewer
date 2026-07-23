@@ -142,6 +142,12 @@ Latest local verification:
 
 See `docs/demo-script.md` for a two-minute walkthrough.
 
+## Model evaluation
+
+Benchmark OpenAI models on fixed Git-diff cases with budget controls. See
+[`evals/README.md`](evals/README.md) for dry-run, live run, manual scoring, and
+aggregate commands.
+
 ## Model evaluation dashboard
 
 A separate read-only report for the `modern-baseline-001` benchmark lives in
