@@ -1,0 +1,19 @@
+diff --git a/backend/app/services/metrics.py b/backend/app/services/metrics.py
+index 1a2b3c4..5d6e7f8 100644
+--- a/backend/app/services/metrics.py
++++ b/backend/app/services/metrics.py
+@@ -1,10 +1,14 @@
+ def calculate_success_rate(successful_checks: int, total_checks: int) -> float:
+-    if total_checks == 0:
+-        return 0.0
+-
+     return successful_checks / total_checks
+ 
+ 
++def format_success_rate(successful_checks: int, total_checks: int) -> str:
++    rate = calculate_success_rate(successful_checks, total_checks)
++    return f"{rate * 100:.1f}%"
++
++
+ def report(successful: int, total: int) -> str:
+     return format_success_rate(successful, total)

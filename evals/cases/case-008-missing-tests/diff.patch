@@ -1,0 +1,22 @@
+diff --git a/app/pricing/discounts.py b/app/pricing/discounts.py
+index 5000001..5000002 100644
+--- a/app/pricing/discounts.py
++++ b/app/pricing/discounts.py
+@@ -1,12 +1,25 @@
+ def apply_percent_discount(amount_cents: int, percent: int) -> int:
+     if percent < 0 or percent > 100:
+         raise ValueError("percent out of range")
+     return amount_cents - (amount_cents * percent // 100)
+ 
+ 
++def apply_member_and_coupon(amount_cents: int, member: bool, coupon_percent: int) -> int:
++    total = amount_cents
++    if member:
++        total = apply_percent_discount(total, 5)
++    if coupon_percent:
++        total = apply_percent_discount(total, coupon_percent)
++    return max(total, 0)
++
++
+ def quote_subtotal(lines: list[dict]) -> int:
+     return sum(line["price_cents"] * line["qty"] for line in lines)

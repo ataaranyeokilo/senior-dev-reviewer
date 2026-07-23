@@ -1,0 +1,14 @@
+id: case-004-missing-validation
+title: "Negative quantity accepted on order line"
+review_type: security
+language: python
+tags: [validation, security]
+diff_file: diff.patch
+accept_empty: false
+expected_issues:
+  - id: e1
+    title_hint: "Missing input validation"
+    severity: Medium
+    category: Validation
+    must_mention: ["quantity", "negative"]
+    notes: "No check that quantity is positive"

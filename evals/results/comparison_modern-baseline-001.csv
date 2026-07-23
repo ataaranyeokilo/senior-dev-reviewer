@@ -1,0 +1,6 @@
+model,call_count,schema_valid_rate,avg_latency_ms,avg_cost_usd,total_cost_usd,avg_precision,avg_recall,total_false_positives,avg_overall_quality
+gpt-5.3-codex,10,1.0000,6077.0,0.007218,0.072182,,,,
+gpt-5.4-mini,10,1.0000,7590.0,0.003468,0.034684,,,,
+gpt-5.6-luna,10,1.0000,5362.7,0.002382,0.023823,,,,
+gpt-5.6-sol,10,1.0000,7551.7,0.011296,0.112965,,,,
+gpt-5.6-terra,10,1.0000,3615.7,0.005183,0.051832,,,,

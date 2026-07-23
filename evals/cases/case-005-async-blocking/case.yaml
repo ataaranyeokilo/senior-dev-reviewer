@@ -1,0 +1,14 @@
+id: case-005-async-blocking
+title: "Blocking sleep inside async route"
+review_type: bug_risk
+language: python
+tags: [async, performance]
+diff_file: diff.patch
+accept_empty: false
+expected_issues:
+  - id: e1
+    title_hint: "Blocking call in async handler"
+    severity: High
+    category: Concurrency
+    must_mention: ["async", "block"]
+    notes: "time.sleep blocks the event loop"

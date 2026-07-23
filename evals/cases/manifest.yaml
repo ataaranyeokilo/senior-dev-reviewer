@@ -1,0 +1,11 @@
+cases:
+  - id: case-001-clean-refactor
+  - id: case-002-zero-div
+  - id: case-003-sql-injection
+  - id: case-004-missing-validation
+  - id: case-005-async-blocking
+  - id: case-006-swallowed-error
+  - id: case-007-n-plus-one
+  - id: case-008-missing-tests
+  - id: case-009-api-contract
+  - id: case-010-maintainability

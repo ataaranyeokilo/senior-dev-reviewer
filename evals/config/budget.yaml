@@ -1,0 +1,3 @@
+max_usd: 5.0
+reserve_usd: 0.10
+max_output_tokens_assumed: 2048
