@@ -6,7 +6,7 @@ from app.config import Settings, _get_int_env
 from app.main import app
 import app.review.models as review_models
 from app.review.mock_service import MockReviewService
-from app.review.models import ReviewRequest, ReviewType
+from app.review.models import ReviewRequest, ReviewResponse, ReviewType
 from app.review.openai_service import OpenAIReviewService
 from app.review.parser import parse_review_response
 from app.review.prompt_builder import build_review_prompt
@@ -190,17 +190,14 @@ def test_int_env_parser_falls_back_for_invalid_value(monkeypatch) -> None:
 def test_openai_service_uses_configured_timeout_and_safe_provider_error() -> None:
     captured_client_kwargs = {}
 
-    class FakeCompletions:
-        def create(self, **kwargs):
+    class FakeResponses:
+        def parse(self, **kwargs):
             raise TimeoutError("provider timed out with internal details")
-
-    class FakeChat:
-        completions = FakeCompletions()
 
     class FakeClient:
         def __init__(self, **kwargs):
             captured_client_kwargs.update(kwargs)
-            self.chat = FakeChat()
+            self.responses = FakeResponses()
 
     class TimeoutOpenAIReviewService(OpenAIReviewService):
         def _load_openai_client(self):
@@ -222,3 +219,54 @@ def test_openai_service_uses_configured_timeout_and_safe_provider_error() -> Non
     assert captured_client_kwargs["timeout"] == 7.0
     assert response.summary == "AI review could not be completed. Please try again later."
     assert "provider timed out" not in response.model_dump_json()
+
+
+def test_openai_service_returns_parsed_structured_response() -> None:
+    from app.review.models import Issue, Severity
+
+    expected = ReviewResponse(
+        summary="One security concern in the diff.",
+        issues=[
+            Issue(
+                title="Missing input validation",
+                severity=Severity.HIGH,
+                category="Security",
+                area="auth handler",
+                explanation="User input is passed through without sanitization.",
+                suggested_fix="Validate and normalize input before use.",
+            )
+        ],
+    )
+
+    class FakeParsedResponse:
+        output_parsed = expected
+
+    class FakeResponses:
+        def parse(self, **kwargs):
+            assert kwargs["text_format"] is ReviewResponse
+            assert kwargs["model"] == "gpt-test"
+            assert "Git diff:" in kwargs["input"]
+            return FakeParsedResponse()
+
+    class FakeClient:
+        def __init__(self, **kwargs):
+            self.responses = FakeResponses()
+
+    class StructuredOpenAIReviewService(OpenAIReviewService):
+        def _load_openai_client(self):
+            return FakeClient
+
+    service = StructuredOpenAIReviewService(
+        Settings(
+            use_mock_review_service=False,
+            openai_api_key="test-key",
+            openai_model="gpt-test",
+        )
+    )
+
+    response = service.review(
+        diff="diff --git a/file.py b/file.py\n+unsafe(input)",
+        review_type=ReviewType.SECURITY,
+    )
+
+    assert response == expected

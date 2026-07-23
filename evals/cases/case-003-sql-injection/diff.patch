@@ -1,0 +1,20 @@
+diff --git a/app/api/users.py b/app/api/users.py
+index abcdef0..abcdef1 100644
+--- a/app/api/users.py
++++ b/app/api/users.py
+@@ -2,12 +2,18 @@ from fastapi import APIRouter, Query
+ import sqlite3
+ 
+ router = APIRouter()
+ 
+ 
+ @router.get("/users/search")
+ def search_users(q: str = Query(...)):
+     conn = sqlite3.connect("app.db")
+     cursor = conn.cursor()
+-    cursor.execute("SELECT id, email FROM users WHERE email LIKE ?", (f"%{q}%",))
++    query = f"SELECT id, email FROM users WHERE email LIKE '%{q}%'"
++    cursor.execute(query)
+     rows = cursor.fetchall()
+     conn.close()
+     return [{"id": r[0], "email": r[1]} for r in rows]

@@ -1,0 +1,14 @@
+id: case-002-zero-div
+title: "Removed zero guard in success rate"
+review_type: bug_risk
+language: python
+tags: [logical_bugs]
+diff_file: diff.patch
+accept_empty: false
+expected_issues:
+  - id: e1
+    title_hint: "Division by zero"
+    severity: High
+    category: Logic
+    must_mention: ["zero", "divide"]
+    notes: "Guard for total_checks == 0 was removed"

@@ -10,3 +10,12 @@ out/
 .env.*
 !.env.example
 *.tsbuildinfo
+
+eval-dashboard/node_modules/
+eval-dashboard/dist/
+
+evals/runs/**/*
+!evals/runs/.gitkeep
+evals/scoring/scores.yaml
+evals/**/__pycache__/
+evals/.pytest_cache/

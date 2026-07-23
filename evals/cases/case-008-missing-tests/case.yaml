@@ -1,0 +1,14 @@
+id: case-008-missing-tests
+title: "New pricing rule without tests"
+review_type: test_coverage
+language: python
+tags: [missing_tests]
+diff_file: diff.patch
+accept_empty: false
+expected_issues:
+  - id: e1
+    title_hint: "Missing tests"
+    severity: Medium
+    category: Testing
+    must_mention: ["test"]
+    notes: "Discount stacking logic added with no test changes"

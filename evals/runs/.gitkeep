@@ -1,0 +1,6 @@
+# Raw evaluation runs (API payloads). Do not commit.
+evals/runs/**
+!evals/runs/.gitkeep
+
+# Local manual scores (optional — commit after review if desired)
+evals/scoring/scores.yaml

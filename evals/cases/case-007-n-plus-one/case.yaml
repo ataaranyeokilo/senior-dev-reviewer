@@ -1,0 +1,14 @@
+id: case-007-n-plus-one
+title: "Query per item in loop"
+review_type: general
+language: python
+tags: [performance]
+diff_file: diff.patch
+accept_empty: false
+expected_issues:
+  - id: e1
+    title_hint: "N+1 queries"
+    severity: Medium
+    category: Performance
+    must_mention: ["loop", "query"]
+    notes: "Fetches user inside foreach over orders"

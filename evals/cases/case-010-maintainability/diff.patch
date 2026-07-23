@@ -1,0 +1,36 @@
+diff --git a/app/checkout/totals.py b/app/checkout/totals.py
+index 7000001..7000002 100644
+--- a/app/checkout/totals.py
++++ b/app/checkout/totals.py
+@@ -1,22 +1,32 @@
+ def line_subtotal(price_cents: int, qty: int) -> int:
+     return price_cents * qty
+ 
+ 
+ def member_total(subtotal_cents: int, is_member: bool) -> int:
+     if not is_member:
+         return subtotal_cents
+-    return subtotal_cents - (subtotal_cents * 5 // 100)
++    discount = subtotal_cents * 5 // 100
++    return subtotal_cents - discount
+ 
+ 
+ def coupon_total(subtotal_cents: int, coupon_percent: int) -> int:
+-    return subtotal_cents - (subtotal_cents * coupon_percent // 100)
++    if coupon_percent <= 0:
++        return subtotal_cents
++    discount = subtotal_cents * coupon_percent // 100
++    return subtotal_cents - discount
+ 
+ 
+ def checkout_total(subtotal_cents: int, is_member: bool, coupon_percent: int) -> int:
+     total = subtotal_cents
+     if is_member:
+-        total = total - (total * 5 // 100)
++        member_discount = total * 5 // 100
++        total = total - member_discount
+     if coupon_percent > 0:
+-        total = total - (total * coupon_percent // 100)
++        coupon_discount = total * coupon_percent // 100
++        total = total - coupon_discount
+     return max(total, 0)

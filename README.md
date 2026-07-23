@@ -142,6 +142,11 @@ Latest local verification:
 
 See `docs/demo-script.md` for a two-minute walkthrough.
 
+## Model evaluation dashboard
+
+A separate read-only report for the `modern-baseline-001` benchmark lives in
+[`eval-dashboard/README.md`](eval-dashboard/README.md) (Vite app on port 5173).
+
 ## Known Limitations
 
 - Reviews only pasted Git diffs.

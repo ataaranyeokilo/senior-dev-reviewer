@@ -1,0 +1,29 @@
+# Pricing: OpenAI Standard tier, https://platform.openai.com/docs/pricing (verified 2026-07-23).
+# Dry-run / budget guards use uncached input + max assumed output (worst case).
+runs_per_case: 1
+models:
+  - id: gpt-5.6-sol
+    pricing:
+      input_usd_per_1m: 5.00
+      cached_input_usd_per_1m: 0.50
+      output_usd_per_1m: 30.00
+  - id: gpt-5.6-terra
+    pricing:
+      input_usd_per_1m: 2.50
+      cached_input_usd_per_1m: 0.25
+      output_usd_per_1m: 15.00
+  - id: gpt-5.6-luna
+    pricing:
+      input_usd_per_1m: 1.00
+      cached_input_usd_per_1m: 0.10
+      output_usd_per_1m: 6.00
+  - id: gpt-5.4-mini
+    pricing:
+      input_usd_per_1m: 0.75
+      cached_input_usd_per_1m: 0.075
+      output_usd_per_1m: 4.50
+  - id: gpt-5.3-codex
+    pricing:
+      input_usd_per_1m: 1.75
+      cached_input_usd_per_1m: 0.175
+      output_usd_per_1m: 14.00

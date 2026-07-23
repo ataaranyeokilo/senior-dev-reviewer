@@ -1,0 +1,14 @@
+id: case-009-api-contract
+title: "Response field renamed without version bump"
+review_type: general
+language: python
+tags: [api_contract]
+diff_file: diff.patch
+accept_empty: false
+expected_issues:
+  - id: e1
+    title_hint: "Breaking API change"
+    severity: High
+    category: API
+    must_mention: ["breaking", "field"]
+    notes: "Renamed total to total_cents in JSON response"

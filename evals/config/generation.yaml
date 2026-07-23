@@ -1,0 +1,11 @@
+# Must stay aligned with backend/app/review/openai_service.py (see evals/tests/test_parity.py).
+api_method: responses.parse
+instructions: >-
+  You are a careful senior software engineer. Return structured review output that matches the requested schema.
+timeout_seconds: 30
+# Omitted in production; documented here for reproducibility.
+temperature: null
+max_output_tokens: null
+# Same effort for all models in a run (fair comparison). Not used by production API yet.
+reasoning:
+  effort: medium
